@@ -11,6 +11,7 @@
 # ==============================================================================
 
 
+
 import pytest
 from app.biblioteca.emprestimo import calcular_multa_atraso
 
@@ -25,3 +26,22 @@ from app.biblioteca.emprestimo import calcular_multa_atraso
 ])
 def test_calcular_multa_atraso(dias_atraso, resultado_esperado):
     assert calcular_multa_atraso(dias_atraso) == resultado_esperado
+
+
+@pytest.mark.parametrize("perfil_leitor, dias_atraso, resultado_esperado", [
+    ("aluno", 10, 35.0),
+    ("professor", 10, 17.5),
+    ("funcionario", 10, 28.0),
+    (" Professor ", 10, 17.5),
+    ("PROFESSOR", 10, 17.5),
+])
+def test_calcular_multa_por_perfil(
+    perfil_leitor, dias_atraso, resultado_esperado
+):
+    assert calcular_multa_atraso(
+        dias_atraso, perfil_leitor
+    ) == resultado_esperado
+
+
+def test_limite_maximo_multa():
+    assert calcular_multa_atraso(25, "aluno") == 60.0
