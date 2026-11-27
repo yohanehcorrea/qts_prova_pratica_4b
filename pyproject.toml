@@ -1,0 +1,14 @@
+[project]
+name = "qts-prova-pratica-4b"
+version = "0.1.0"
+description = "Prova Pratica de QTS - 4 Bimestre (TDD)"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "pytest>=8.0.0",
+]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]
+
